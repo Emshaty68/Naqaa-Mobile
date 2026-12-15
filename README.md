@@ -1,50 +1,62 @@
-# Welcome to your Expo app 👋
+# Naqaa Mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native (Expo) car-management app for managing cars and related services on the go, with a companion Next.js admin dashboard.
 
-## Get started
+## My role
 
-1. Install dependencies
+I built this mobile app, including its navigation, forms, state management, and integration with the Naqaa backend services.
 
-   ```bash
-   npm install
-   ```
+## Stack
 
-2. Start the app
+- React Native with Expo (Expo Router for file-based navigation)
+- TypeScript throughout
+- NativeWind (Tailwind CSS for React Native) for styling
+- Zustand for client state and TanStack Query for server state
+- Axios for API requests
+- React Hook Form with Zod validation
+- Expo Secure Store for sensitive on-device storage, Async Storage for persistence, and NetInfo for connectivity awareness
+- Expo Image, Linear Gradient, and Reanimated for UI polish
 
-   ```bash
-   npx expo start
-   ```
+## Key features
 
-In the output, you'll find options to open the app in a
+- Car-management flows in a native mobile interface
+- File-based navigation with Expo Router, including tab layouts
+- Form-heavy screens validated with Zod schemas
+- Secure storage for sensitive values and offline/connectivity awareness with NetInfo
+- Companion admin dashboard for managing the platform from the web
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Technical highlights
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Separating server state (TanStack Query) from client state (Zustand) on mobile, mirroring the patterns used in my web projects.
+- Using Expo Secure Store instead of plain storage for tokens and other sensitive data.
+- Handling connectivity changes with NetInfo so the app reacts gracefully when the network drops.
+- Styling with NativeWind to keep a Tailwind-like workflow consistent across web and mobile codebases.
 
-## Get a fresh project
-
-When you're ready, run:
+## Local setup
 
 ```bash
-npm run reset-project
+git clone https://github.com/Emshaty68/Naqaa-Mobile.git
+cd Naqaa-Mobile
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Create a local `.env` file if your environment needs API endpoints configured (placeholder only — never commit real values):
 
-## Learn more
+```bash
+EXPO_PUBLIC_API_BASE_URL=https://your-api.example.com
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Start the Expo development server and open the app in Expo Go, an Android emulator, or an iOS simulator:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm run start
+```
 
-## Join the community
+Other scripts from `package.json`:
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run android  # start on Android
+npm run ios      # start on iOS
+npm run web      # start the web build
+npm run lint     # run Expo lint
+```
